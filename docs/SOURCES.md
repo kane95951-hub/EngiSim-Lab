@@ -9,7 +9,9 @@ Règle : une référence n'est « Vérifiée » qu'après consultation du docume
 | REF-PETERS-1986 | Peters, 1986, *Guidelines for Evaluating Petroleum Source Rock Using Programmed Pyrolysis* | Rock-Eval : formules, repères d'interprétation | À vérifier | Compléter la référence bibliographique après consultation |
 | REF-ESPITALIE | Espitalié et collaborateurs, travaux sur la pyrolyse Rock-Eval | Rock-Eval | À vérifier | Article précis à identifier |
 | REF-ARCHIE-1942 | Archie, 1942, *The Electrical Resistivity Log as an Aid in Determining Some Reservoir Characteristics* | Loi d'Archie | À vérifier | Compléter après consultation |
-| REF-DARCY | Formulation de la loi de Darcy | Darcy 1D | `[À SOURCER]` | Manuel de référence à identifier |
+| REF-DARCY | M. Laforest et I. Jalliffier-Verne, « La loi de Darcy », Applications des mathématiques, Mathématiques appliquées et génie industriel (MAGI), Polytechnique Montréal (année de publication non indiquée sur le document) | Darcy 1D : u = −(K/μ)∇p, écoulement stationnaire d'un fluide incompressible en milieu homogène isotherme | **Vérifiée le 2026-10-31** | Document fourni par le porteur du projet (fichier `ex7.pdf`) et lu ; support pédagogique, un manuel reste préférable |
+| REF-DARCY-COURS | Supports de cours en français « Loi de Darcy » et « Validité et limites d'application de la loi de Darcy » (auteurs et dates non indiqués) | Conditions de validité (écoulement laminaire, milieu homogène et isotrope), dimension de la perméabilité intrinsèque (L²), viscosité en centipoises | À vérifier | Citation incomplète : non utilisée pour justifier un niveau de fidélité |
+| REF-UNITS | Définitions du darcy, de l'atmosphère, du psi, du pied, du bar et du centipoise | Conversions d'unités du simulateur de Darcy | `[À SOURCER]` | Les facteurs sont dérivés de définitions exactes dans le code ; la source de ces définitions reste à citer |
 | REF-PETROPHYSICS | Définitions de la porosité, de la saturation et de la porosité par densités (manuel de pétrophysique à identifier) | Porosité et saturation volumétrique | `[À SOURCER]` | Sans source : niveau N1 |
 | REF-VK | Source des domaines de types de matière organique (HI–OI) | Zones Van Krevelen | `[À SOURCER]` | Sans source : pas de zones (ADR-08) |
 | REF-ARRH | Cinétique d'Arrhenius ; paramètres A et Ea | Arrhenius | `[À SOURCER]` | Sinon paramètres « hypothétiques » |
@@ -20,7 +22,7 @@ Règle : une référence n'est « Vérifiée » qu'après consultation du docume
 - S2 minimal pour un Tmax exploitable
 - Bornes de Tmax associées aux stades de maturité
 - Limites des types de kérogène sur le diagramme HI–OI
-- Constantes de conversion (mD → m², cP → Pa·s, psi/bar → Pa)
+- Source des définitions d'unités (darcy, atmosphère, psi, pied, bar, centipoise) : REF-UNITS
 - Source des formules de porosité (volumes et densités) et de la saturation volumétrique
 - Valeur de R et ordres de grandeur de A et Ea pour Arrhenius
 

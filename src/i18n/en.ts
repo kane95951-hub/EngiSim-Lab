@@ -322,4 +322,59 @@ export const en: Record<MessageKey, string> = {
     'Porosity reflects the entered pore volume, without distinguishing connected from isolated pores.',
   'porosity.warn.densityInputs':
     'Density porosity depends directly on the ρgrain and ρfluid values entered (matrix and fluid assumptions).',
+  'darcy.inputs': 'Parameters and scenarios',
+  'darcy.hint':
+    'Each row has its own unit, shared by all scenarios. Pressures are absolute pressures. An empty field is missing data, never zero. Decimal separator: point or comma.',
+  'darcy.col.parameter': 'Parameter',
+  'darcy.col.unit': 'Unit',
+  'darcy.col.quantity': 'Quantity',
+  'darcy.scenario': 'Scenario {name}',
+  'darcy.field.k': 'Permeability k',
+  'darcy.field.area': 'Cross-section A',
+  'darcy.field.mu': 'Viscosity μ',
+  'darcy.field.length': 'Length L',
+  'darcy.field.pUp': 'Upstream pressure (x = 0)',
+  'darcy.field.pDown': 'Downstream pressure (x = L)',
+  'darcy.unit.permeability': 'Permeability unit',
+  'darcy.unit.area': 'Cross-section unit',
+  'darcy.unit.viscosity': 'Viscosity unit',
+  'darcy.unit.length': 'Length unit',
+  'darcy.unit.pressure': 'Pressure unit',
+  'darcy.loadExample': 'Load the synthetic example',
+  'darcy.addScenario': 'Add a scenario (copy of the last one)',
+  'darcy.removeScenario': 'Remove the last scenario',
+  'darcy.clear': 'Clear everything',
+  'darcy.exampleNote':
+    'Synthetic core-flood example: it is used to check the formulas and is not a measurement. B doubles the permeability of A, C doubles its length.',
+  'darcy.results': 'Results',
+  'darcy.noInput': 'Enter the parameters of scenario A to run the calculation.',
+  'darcy.siNote':
+    'Results in SI units. A positive flow rate goes from upstream to downstream; a negative one goes from downstream to upstream.',
+  'darcy.q.gradient': 'Pressure gradient dP/dx',
+  'darcy.q.flow': 'Volumetric flow rate Q',
+  'darcy.q.flowDay': 'Volumetric flow rate Q per day',
+  'darcy.q.velocity': 'Darcy velocity u',
+  'darcy.q.direction': 'Flow direction',
+  'darcy.q.relative': 'Flow rate relative to scenario A',
+  'darcy.day': 'day',
+  'darcy.direction.forward': 'upstream → downstream',
+  'darcy.direction.none': 'no flow',
+  'darcy.direction.reverse': 'downstream → upstream',
+  'darcy.chart.title': 'Pressure profile',
+  'darcy.axis.x': 'Position x ({unit})',
+  'darcy.axis.y': 'Pressure ({unit})',
+  'darcy.chart.aria':
+    'Pressure profiles along the porous medium: one line per scenario, from the upstream pressure to the downstream pressure.',
+  'darcy.assume.model':
+    'Single-phase, steady flow of an incompressible fluid in a homogeneous, isothermal medium (constant k and μ), with no gravity effect (horizontal flow).',
+  'darcy.assume.pressures':
+    'Pressures are absolute (≥ 0); the upstream pressure is at x = 0 and the downstream pressure at x = L.',
+  'darcy.warn.zeroFlow': 'Upstream pressure equals downstream pressure: there is no flow.',
+  'darcy.warn.reverse':
+    'The downstream pressure exceeds the upstream pressure: the flow rate is negative (flow from downstream to upstream).',
+  'darcy.warn.laminar':
+    'Darcy’s law assumes laminar flow: it no longer applies at high velocity (for example near a well). The tool does not compute the Reynolds number.',
+  'darcy.warn.notSimulator': 'Reduced analytical model: this is not a reservoir simulator.',
+  'darcy.warn.units':
+    'Unit conversions (mD, cP, psi, ft…) are derived from exact definitions, but the source of these definitions is not cited yet.',
 }

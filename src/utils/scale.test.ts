@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { axisFor, linearScale, niceStep, niceTicks } from './scale'
+import { axisFor, linearScale, niceRange, niceStep, niceTicks, rangeScale } from './scale'
 
 describe('niceStep', () => {
   it('arrondit à 1, 2, 5 ou 10 fois une puissance de dix', () => {
@@ -57,5 +57,44 @@ describe('linearScale', () => {
     const y = linearScale(100, 350, 16)
     expect(y(0)).toBe(350)
     expect(y(100)).toBe(16)
+  })
+})
+
+describe('niceRange', () => {
+  it('couvre l’intervalle avec des graduations régulières sans forcer le zéro', () => {
+    const range = niceRange(100, 200)
+    expect(range.ticks).toEqual([100, 120, 140, 160, 180, 200])
+    expect(range.lower).toBe(100)
+    expect(range.upper).toBe(200)
+  })
+
+  it('élargit l’intervalle jusqu’à des graduations rondes', () => {
+    const range = niceRange(95, 205)
+    expect(range.ticks).toEqual([50, 100, 150, 200, 250])
+  })
+
+  it('élargit un intervalle réduit à un seul point', () => {
+    const range = niceRange(10, 10)
+    expect(range.lower).toBeLessThan(10)
+    expect(range.upper).toBeGreaterThan(10)
+  })
+
+  it('accepte des bornes données dans le désordre et des valeurs négatives', () => {
+    const range = niceRange(5, -5)
+    expect(range.lower).toBeLessThanOrEqual(-5)
+    expect(range.upper).toBeGreaterThanOrEqual(5)
+  })
+
+  it('retombe sur un axe 0–1 pour des bornes non finies', () => {
+    expect(niceRange(Number.NaN, 3).upper).toBe(1)
+  })
+})
+
+describe('rangeScale', () => {
+  it('place la borne inférieure au début et la supérieure à la fin', () => {
+    const y = rangeScale(100, 200, 350, 16)
+    expect(y(100)).toBe(350)
+    expect(y(200)).toBe(16)
+    expect(y(150)).toBe(183)
   })
 })

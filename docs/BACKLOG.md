@@ -73,20 +73,24 @@ Calendrier de référence : `SPEC.md` §11. Ordre de coupe en cas de retard : `S
 - À faire : trouver une source identifiable pour les domaines de types de matière organique (REF-VK)
 
 ## Jour 9 — Porosité / saturation
-- [ ] Mode volumes : Vpore = 20, φ = 0,20 et Sw = 0,25 sur le cas de test
-- [ ] Mode densités : φ ≈ 0,212121 sur le cas de test
-- [ ] Bornes physiques vérifiées (Vgrain ≤ Vbulk, Vwater ≤ Vpore, ρfluid < ρgrain, ρbulk entre ρfluid et ρgrain) ; unités affichées
-- [ ] Sw volumétrique clairement distinguée de la saturation d'Archie (ADR-03) ; valeurs manquantes jamais remplacées par zéro
-- [ ] Graphiques : composition du volume total, droite φ(ρbulk) avec le point de calcul
-- [ ] Outil au statut « Prototype », niveau N1 (référence REF-PETROPHYSICS à sourcer)
+- [x] Mode volumes : Vpore = 20, φ = 0,20 et Sw = 0,25 sur le cas de test
+- [x] Mode densités : φ ≈ 0,212121 sur le cas de test
+- [x] Bornes physiques vérifiées (Vgrain ≤ Vbulk, Vwater ≤ Vpore, ρfluid < ρgrain, ρbulk entre ρfluid et ρgrain) ; unités affichées
+- [x] Sw volumétrique clairement distinguée de la saturation d'Archie (ADR-03) ; valeurs manquantes jamais remplacées par zéro
+- [x] Graphiques : composition du volume total, droite φ(ρbulk) avec le point de calcul
+- [x] Outil au statut « Prototype », niveau N1 (référence REF-PETROPHYSICS à sourcer)
 - Reporté : loi d'Archie (Jour 16+, ADR-02)
 - Échelles et graduations déplacées vers `src/utils/scale.ts` (partagées entre outils)
 - À faire : identifier un manuel de pétrophysique pour les formules de porosité et de saturation
 
 ## Jour 10 — Darcy 1D
-- [ ] Q = 1e-6 m³/s sur le cas de test
-- [ ] Profil de pression linéaire ; comparaison de scénarios
-- [ ] ΔP = 0 → Q = 0 ; entrées invalides rejetées ; conversions testées
+- [ ] Q = 1e-6 m³/s sur le cas de test en SI (k = 1e-12 m², A = 1e-2 m², μ = 1e-3 Pa·s, L = 1 m, ΔP = 1e5 Pa)
+- [ ] Profil de pression linéaire ; comparaison de trois scénarios sur un même graphique
+- [ ] ΔP = 0 → Q = 0 ; sens inversé → Q négatif ; entrées invalides, manquantes ou qui débordent rejetées
+- [ ] Conversions testées (mD, D, m², cm², cP, cm, ft, kPa, MPa, bar, psi) ; même résultat quel que soit le jeu d'unités
+- [ ] Hypothèses et limites affichées (laminaire, homogène, horizontal, pas un simulateur de réservoir)
+- [ ] Référence REF-DARCY vérifiée (Laforest et Jalliffier-Verne, Polytechnique Montréal) ; outil « Disponible », niveau N2
+- À faire : citer une source pour les définitions d'unités (REF-UNITS) et, de préférence, un manuel de référence pour Darcy
 
 ## Jour 11 — Sauvegarde / export
 - [ ] Sessions nommées, duplication, suppression

@@ -5,6 +5,7 @@ import { usePreferences } from '../app/preferences-context'
 const RockEvalTool = lazy(() => import('../modules/geochemistry/rock-eval/ui'))
 const VanKrevelenTool = lazy(() => import('../modules/geochemistry/van-krevelen/ui'))
 const PorosityTool = lazy(() => import('../modules/petrophysics/porosity-saturation/ui'))
+const DarcyTool = lazy(() => import('../modules/petrophysics/darcy-flow/ui'))
 
 function renderTool(id: string) {
   switch (id) {
@@ -14,6 +15,8 @@ function renderTool(id: string) {
       return <VanKrevelenTool />
     case 'porosity-saturation':
       return <PorosityTool />
+    case 'darcy-flow':
+      return <DarcyTool />
     default:
       return null
   }

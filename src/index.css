@@ -491,3 +491,42 @@ th button {
   stroke: var(--accent);
   stroke-width: 2.5;
 }
+
+.series-line {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.series--0 .series-line,
+.series--0 .series-end {
+  stroke: var(--accent);
+  fill: var(--accent);
+}
+
+.series--1 .series-line,
+.series--1 .series-end {
+  stroke: var(--fg);
+  fill: var(--fg);
+}
+
+.series--2 .series-line,
+.series--2 .series-end {
+  stroke: var(--muted);
+  fill: var(--muted);
+}
+
+.series--0 .series-line,
+.series--1 .series-line,
+.series--2 .series-line {
+  fill: none;
+}
+
+.legend-line {
+  stroke: var(--fg);
+  stroke-width: 2.5;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

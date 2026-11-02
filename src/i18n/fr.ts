@@ -322,6 +322,62 @@ export const fr = {
     'La porosité reflète le volume poreux saisi, sans distinguer pores connectés et pores isolés.',
   'porosity.warn.densityInputs':
     'La porosité par densités dépend directement des valeurs de ρgrain et ρfluid saisies (hypothèses de matrice et de fluide).',
+  'darcy.inputs': 'Paramètres et scénarios',
+  'darcy.hint':
+    'Chaque ligne a sa propre unité, commune à tous les scénarios. Les pressions sont des pressions absolues. Un champ vide est une donnée manquante, jamais zéro. Décimale : point ou virgule.',
+  'darcy.col.parameter': 'Paramètre',
+  'darcy.col.unit': 'Unité',
+  'darcy.col.quantity': 'Grandeur',
+  'darcy.scenario': 'Scénario {name}',
+  'darcy.field.k': 'Perméabilité k',
+  'darcy.field.area': 'Section A',
+  'darcy.field.mu': 'Viscosité μ',
+  'darcy.field.length': 'Longueur L',
+  'darcy.field.pUp': 'Pression amont (x = 0)',
+  'darcy.field.pDown': 'Pression aval (x = L)',
+  'darcy.unit.permeability': 'Unité de la perméabilité',
+  'darcy.unit.area': 'Unité de la section',
+  'darcy.unit.viscosity': 'Unité de la viscosité',
+  'darcy.unit.length': 'Unité de la longueur',
+  'darcy.unit.pressure': 'Unité des pressions',
+  'darcy.loadExample': 'Charger l’exemple synthétique',
+  'darcy.addScenario': 'Ajouter un scénario (copie du dernier)',
+  'darcy.removeScenario': 'Retirer le dernier scénario',
+  'darcy.clear': 'Tout effacer',
+  'darcy.exampleNote':
+    'Exemple synthétique d’essai sur une carotte : il sert à vérifier les formules, ce n’est pas une mesure. B double la perméabilité de A, C double sa longueur.',
+  'darcy.results': 'Résultats',
+  'darcy.noInput': 'Saisissez les paramètres du scénario A pour lancer le calcul.',
+  'darcy.siNote':
+    'Résultats en unités SI. Un débit positif va de l’amont vers l’aval ; un débit négatif va de l’aval vers l’amont.',
+  'darcy.q.gradient': 'Gradient de pression dP/dx',
+  'darcy.q.flow': 'Débit volumique Q',
+  'darcy.q.flowDay': 'Débit volumique Q par jour',
+  'darcy.q.velocity': 'Vitesse de Darcy u',
+  'darcy.q.direction': 'Sens de l’écoulement',
+  'darcy.q.relative': 'Débit relatif au scénario A',
+  'darcy.day': 'jour',
+  'darcy.direction.forward': 'amont → aval',
+  'darcy.direction.none': 'aucun écoulement',
+  'darcy.direction.reverse': 'aval → amont',
+  'darcy.chart.title': 'Profil de pression',
+  'darcy.axis.x': 'Position x ({unit})',
+  'darcy.axis.y': 'Pression ({unit})',
+  'darcy.chart.aria':
+    'Profils de pression le long du milieu poreux : une droite par scénario, de la pression amont à la pression aval.',
+  'darcy.assume.model':
+    'Écoulement monophasique, stationnaire, d’un fluide incompressible dans un milieu homogène et isotherme (k et μ constants), sans effet de la gravité (écoulement horizontal).',
+  'darcy.assume.pressures':
+    'Les pressions sont absolues (≥ 0) ; la pression amont est en x = 0 et la pression aval en x = L.',
+  'darcy.warn.zeroFlow': 'Pression amont égale à la pression aval : aucun écoulement.',
+  'darcy.warn.reverse':
+    'La pression aval dépasse la pression amont : le débit est négatif (écoulement de l’aval vers l’amont).',
+  'darcy.warn.laminar':
+    'La loi de Darcy suppose un écoulement laminaire : elle ne s’applique plus à vitesse élevée (par exemple près d’un puits). L’outil ne calcule pas le nombre de Reynolds.',
+  'darcy.warn.notSimulator':
+    'Modèle analytique réduit : ce n’est pas un simulateur de réservoir.',
+  'darcy.warn.units':
+    'Les conversions d’unités (mD, cP, psi, ft…) sont dérivées de définitions exactes, mais la source de ces définitions n’est pas encore citée.',
 } satisfies Record<string, string>
 
 export type MessageKey = keyof typeof fr

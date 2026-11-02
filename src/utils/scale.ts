@@ -35,3 +35,41 @@ export function axisFor(values: number[], padding = 1.05): Ticks {
 export function linearScale(upper: number, start: number, end: number): (value: number) => number {
   return (value) => start + (value / upper) * (end - start)
 }
+
+export interface Range {
+  ticks: number[]
+  lower: number
+  upper: number
+}
+
+// Graduations « agréables » couvrant l'intervalle [minValue, maxValue], sans forcer le zéro (utile pour des pressions).
+export function niceRange(minValue: number, maxValue: number, targetCount = 5): Range {
+  if (!Number.isFinite(minValue) || !Number.isFinite(maxValue)) {
+    return { ticks: niceTicks(1).ticks, lower: 0, upper: 1 }
+  }
+  let min = Math.min(minValue, maxValue)
+  let max = Math.max(minValue, maxValue)
+  if (min === max) {
+    const pad = min === 0 ? 1 : Math.abs(min) * 0.05
+    min -= pad
+    max += pad
+  }
+  const step = niceStep((max - min) / targetCount)
+  const lower = Math.floor(min / step + 1e-9) * step
+  const upper = Math.ceil(max / step - 1e-9) * step
+  const count = Math.round((upper - lower) / step)
+  const ticks = Array.from({ length: count + 1 }, (_, index) =>
+    Number((lower + index * step).toPrecision(12)),
+  )
+  return { ticks, lower: ticks[0] ?? lower, upper: ticks[ticks.length - 1] ?? upper }
+}
+
+// Transforme une valeur comprise entre lower et upper en coordonnée d'écran (start → end).
+export function rangeScale(
+  lower: number,
+  upper: number,
+  start: number,
+  end: number,
+): (value: number) => number {
+  return (value) => start + ((value - lower) / (upper - lower)) * (end - start)
+}

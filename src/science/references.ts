@@ -23,7 +23,21 @@ export const REFERENCES: Reference[] = [
   },
   {
     id: 'REF-DARCY',
-    citation: 'Formulation de la loi de Darcy (manuel de référence à identifier)',
+    citation:
+      'M. Laforest et I. Jalliffier-Verne, « La loi de Darcy », Applications des mathématiques, Mathématiques appliquées et génie industriel (MAGI), Polytechnique Montréal (année de publication non indiquée sur le document)',
+    status: 'verified',
+    verifiedOn: '2026-10-31',
+  },
+  {
+    id: 'REF-DARCY-COURS',
+    citation:
+      'Supports de cours en français « Loi de Darcy » et « Validité et limites d’application de la loi de Darcy » (auteurs et dates non indiqués sur les documents fournis)',
+    status: 'unverified',
+  },
+  {
+    id: 'REF-UNITS',
+    citation:
+      'Définitions des unités utilisées (darcy, atmosphère, psi, pied, bar, centipoise) : source à citer',
     status: 'to-source',
   },
   {

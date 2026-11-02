@@ -141,7 +141,9 @@ export const SIMULATORS: SimulatorMeta[] = [
       en: 'Flow rate, Darcy velocity and pressure profile for single-phase flow.',
     },
     keywords: ['darcy', 'perméabilité', 'permeability', 'débit', 'flow rate', 'pression', 'pressure', 'viscosité', 'viscosity'],
-    status: 'planned',
+    // Disponible au niveau N2 : équation sourcée (REF-DARCY vérifiée), tests de cas limites, hypothèses et limites affichées.
+    status: 'available',
+    fidelityLevel: 'N2',
   },
   {
     id: 'arps-decline',
