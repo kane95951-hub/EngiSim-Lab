@@ -84,18 +84,23 @@ Calendrier de référence : `SPEC.md` §11. Ordre de coupe en cas de retard : `S
 - À faire : identifier un manuel de pétrophysique pour les formules de porosité et de saturation
 
 ## Jour 10 — Darcy 1D
-- [ ] Q = 1e-6 m³/s sur le cas de test en SI (k = 1e-12 m², A = 1e-2 m², μ = 1e-3 Pa·s, L = 1 m, ΔP = 1e5 Pa)
-- [ ] Profil de pression linéaire ; comparaison de trois scénarios sur un même graphique
-- [ ] ΔP = 0 → Q = 0 ; sens inversé → Q négatif ; entrées invalides, manquantes ou qui débordent rejetées
-- [ ] Conversions testées (mD, D, m², cm², cP, cm, ft, kPa, MPa, bar, psi) ; même résultat quel que soit le jeu d'unités
-- [ ] Hypothèses et limites affichées (laminaire, homogène, horizontal, pas un simulateur de réservoir)
-- [ ] Référence REF-DARCY vérifiée (Laforest et Jalliffier-Verne, Polytechnique Montréal) ; outil « Disponible », niveau N2
+- [x] Q = 1e-6 m³/s sur le cas de test en SI (k = 1e-12 m², A = 1e-2 m², μ = 1e-3 Pa·s, L = 1 m, ΔP = 1e5 Pa)
+- [x] Profil de pression linéaire ; comparaison de trois scénarios sur un même graphique
+- [x] ΔP = 0 → Q = 0 ; sens inversé → Q négatif ; entrées invalides, manquantes ou qui débordent rejetées
+- [x] Conversions testées (mD, D, m², cm², cP, cm, ft, kPa, MPa, bar, psi) ; même résultat quel que soit le jeu d'unités
+- [x] Hypothèses et limites affichées (laminaire, homogène, horizontal, pas un simulateur de réservoir)
+- [x] Référence REF-DARCY vérifiée (Laforest et Jalliffier-Verne, Polytechnique Montréal) ; outil « Disponible », niveau N2
 - À faire : citer une source pour les définitions d'unités (REF-UNITS) et, de préférence, un manuel de référence pour Darcy
 
 ## Jour 11 — Sauvegarde / export
-- [ ] Sessions nommées, duplication, suppression
-- [ ] JSON exporté puis réimporté : mêmes entrées et résultats
-- [ ] Export CSV ; rapport imprimable
+- [ ] Enregistrer un scénario nommé depuis chaque outil (Rock-Eval en saisie manuelle, Van Krevelen, porosité, Darcy) et le recharger
+- [ ] Page « Mes travaux » : ouvrir, renommer, dupliquer, exporter, supprimer (avec confirmation)
+- [ ] Export JSON versionné (un scénario ou tous) et import validé : format, version, simulateur connu, paramètres
+- [ ] Version du modèle différente : avertissement affiché, jamais de chargement silencieux ; paramètres invalides refusés
+- [ ] Avertissement : les travaux restent sur l'appareil (pas de synchronisation)
+- [ ] Rapport imprimable (bouton « Imprimer le rapport » et feuille de style d'impression)
+- Limite connue : l'import CSV Rock-Eval n'est pas enregistré (fichier potentiellement volumineux) ; ses résultats s'exportent en CSV
+- Vérifier : l'impression sur navigateur (Ctrl+P) et l'aller-retour export puis réimport sur un autre navigateur
 
 ## Jour 12 — Fiches et interprétations
 - [ ] Fiche FR/EN pour chaque outil actif (équations, unités, hypothèses, limites)

@@ -73,6 +73,7 @@ Les outils `planned` ont une fiche de présentation sobre, **ne mènent à aucun
 | ADR-12 | Fiches scientifiques : générées à partir de `meta.ts` (structure bilingue typée) et affichées par le composant `ScientificSheet`, à la place de fichiers Markdown `fiche.fr.md` / `fiche.en.md`. Les métadonnées vivent dans `meta.ts` (et non `meta.json`). | Évite une dépendance de rendu Markdown et une double source de vérité. |
 | ADR-13 | Graphiques 2D : composant SVG interne (graduations « agréables » testées, points focalisables au clavier, tableau équivalent) à la place de Plotly.js ou Chart.js. Remplace ADR-07. À réévaluer si le zoom, le panoramique ou l'export d'image deviennent nécessaires. | Besoin simple (nuage de points), aucune dépendance, bundle léger, accessibilité. |
 | ADR-14 | Conversions d'unités : les facteurs (darcy, psi, pied…) sont dérivés dans le code de définitions exactes (atmosphère, livre, pouce, g), pas recopiés ; leur source reste à citer (REF-UNITS). Les tests comparent à des valeurs écrites à la main. | Rend l'origine des facteurs vérifiable. |
+| ADR-15 | Scénarios : stockés dans `localStorage` (clé versionnée), chaque modification n'étant prise en compte que si l'écriture réussit ; reprise depuis « Mes travaux » par l'état de navigation (aucune donnée dans l'adresse) ; l'import CSV Rock-Eval n'est pas enregistré. Un fichier importé est validé élément par élément. | Simplicité, honnêteté sur ce qui est réellement conservé. |
 
 Toute nouvelle décision significative est ajoutée à ce tableau.
 

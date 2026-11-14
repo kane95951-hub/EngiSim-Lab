@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
 import { usePreferences } from '../../../app/preferences-context'
 import InterpretationPanel from '../../../components/scientific/InterpretationPanel'
+import ScenarioBar from '../../../components/scientific/ScenarioBar'
+import { useRequestedScenario } from '../../../components/scientific/useRequestedScenario'
 import IssueList from '../../../components/scientific/IssueList'
 import type { MessageKey } from '../../../i18n/fr'
 import { evaluateRules } from '../../../science/interpretation'
 import { REFERENCES } from '../../../science/references'
 import { SYNTHETIC_EXAMPLE } from './example'
 import { ROCK_EVAL_RULES } from './interpretation'
+import { meta } from './meta'
+import { parseManualParameters, toManualParameters } from './scenario'
 import { sampleFromResult, sampleStore } from './samples'
 import {
   computeRockEval,
@@ -52,8 +56,9 @@ function buildRows(result: RockEvalResult): Row[] {
 
 export default function ManualEntry() {
   const { language, t } = usePreferences()
-  const [form, setForm] = useState<FormState>(EMPTY_FORM)
-  const [touched, setTouched] = useState(false)
+  const requested = useRequestedScenario('rock-eval', parseManualParameters)
+  const [form, setForm] = useState<FormState>(requested.state ?? EMPTY_FORM)
+  const [touched, setTouched] = useState(requested.state !== null)
 
   const hasData = (['s1', 's2', 's3', 'toc'] as const).some((key) => form[key].trim() !== '')
   const outcome = useMemo(() => (hasData ? computeRockEval(form) : null), [form, hasData])
@@ -83,6 +88,19 @@ export default function ManualEntry() {
 
   return (
     <>
+      <ScenarioBar
+        simulatorId="rock-eval"
+        modelVersion={meta.modelVersion}
+        requested={requested}
+        getParameters={() => toManualParameters(form)}
+        restore={(raw) => {
+          const parsed = parseManualParameters(raw)
+          if (parsed === null) return false
+          setTouched(true)
+          setForm(parsed)
+          return true
+        }}
+      />
       <section className="tool-section" aria-labelledby="rockeval-inputs">
         <h2 id="rockeval-inputs">{t('rockeval.inputs')}</h2>
         <p className="muted">{t('rockeval.optionalHint')}</p>

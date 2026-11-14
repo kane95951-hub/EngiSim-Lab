@@ -13,6 +13,7 @@ export default function Layout() {
             {t('nav.home')}
           </NavLink>
           <NavLink to="/explorer">{t('nav.explore')}</NavLink>
+          <NavLink to="/travaux">{t('nav.work')}</NavLink>
           <NavLink to="/parametres">{t('nav.settings')}</NavLink>
           <NavLink to="/a-propos">{t('nav.about')}</NavLink>
         </nav>

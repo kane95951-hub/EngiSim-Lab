@@ -7,6 +7,7 @@ import Catalogue from './pages/Catalogue'
 import NotFound from './pages/NotFound'
 import Outil from './pages/Outil'
 import Parametres from './pages/Parametres'
+import Travaux from './pages/Travaux'
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
             <Route index element={<Accueil />} />
             <Route path="explorer" element={<Catalogue />} />
             <Route path="outil/:id" element={<Outil />} />
+            <Route path="travaux" element={<Travaux />} />
             <Route path="parametres" element={<Parametres />} />
             <Route path="a-propos" element={<APropos />} />
             <Route path="*" element={<NotFound />} />

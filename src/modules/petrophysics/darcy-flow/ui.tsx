@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { usePreferences } from '../../../app/preferences-context'
 import InterpretationPanel from '../../../components/scientific/InterpretationPanel'
+import ScenarioBar from '../../../components/scientific/ScenarioBar'
+import { useRequestedScenario } from '../../../components/scientific/useRequestedScenario'
 import IssueList from '../../../components/scientific/IssueList'
 import type { MessageKey } from '../../../i18n/fr'
 import { evaluateRules } from '../../../science/interpretation'
@@ -8,7 +10,9 @@ import { REFERENCES } from '../../../science/references'
 import { formatQuantity } from '../../../utils/format'
 import { SYNTHETIC_SCENARIOS, SYNTHETIC_UNITS } from './example'
 import { DARCY_RULES } from './interpretation'
+import { meta } from './meta'
 import { computeDarcy, type DarcyResult } from './model'
+import { parseDarcyParameters, toDarcyParameters } from './scenario'
 import ScenarioChart, { type ChartSeries } from './ScenarioChart'
 import {
   DEFAULT_UNITS,
@@ -52,8 +56,9 @@ const DIRECTION_KEYS = {
 
 export default function DarcyTool() {
   const { language, t } = usePreferences()
-  const [units, setUnits] = useState<DarcyUnits>(DEFAULT_UNITS)
-  const [scenarios, setScenarios] = useState<ScenarioForm[]>([EMPTY_SCENARIO])
+  const requested = useRequestedScenario('darcy-flow', parseDarcyParameters)
+  const [units, setUnits] = useState<DarcyUnits>(requested.state?.units ?? DEFAULT_UNITS)
+  const [scenarios, setScenarios] = useState<ScenarioForm[]>(requested.state?.scenarios ?? [EMPTY_SCENARIO])
 
   const outcomes = useMemo(
     () =>
@@ -109,6 +114,19 @@ export default function DarcyTool() {
 
   return (
     <div className="tool">
+      <ScenarioBar
+        simulatorId="darcy-flow"
+        modelVersion={meta.modelVersion}
+        requested={requested}
+        getParameters={() => toDarcyParameters({ units, scenarios })}
+        restore={(raw) => {
+          const parsed = parseDarcyParameters(raw)
+          if (parsed === null) return false
+          setUnits(parsed.units)
+          setScenarios(parsed.scenarios)
+          return true
+        }}
+      />
       <section className="tool-section" aria-labelledby="darcy-inputs">
         <h2 id="darcy-inputs">{t('darcy.inputs')}</h2>
         <p className="muted">{t('darcy.hint')}</p>

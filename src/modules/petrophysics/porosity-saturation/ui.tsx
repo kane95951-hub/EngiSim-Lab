@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { usePreferences } from '../../../app/preferences-context'
 import InterpretationPanel from '../../../components/scientific/InterpretationPanel'
+import ScenarioBar from '../../../components/scientific/ScenarioBar'
+import { useRequestedScenario } from '../../../components/scientific/useRequestedScenario'
 import IssueList from '../../../components/scientific/IssueList'
 import type { MessageKey } from '../../../i18n/fr'
 import { evaluateRules } from '../../../science/interpretation'
@@ -16,6 +18,14 @@ import {
   type SwReason,
 } from './model'
 import PorosityLine from './PorosityLine'
+import { meta } from './meta'
+import {
+  DENSITY_UNITS,
+  VOLUME_UNITS,
+  parsePorosityParameters,
+  toPorosityParameters,
+  type PorosityParams,
+} from './scenario'
 
 type Mode = 'volumes' | 'densities'
 type VolumesForm = typeof SYNTHETIC_VOLUMES
@@ -23,9 +33,6 @@ type DensitiesForm = typeof SYNTHETIC_DENSITIES
 
 const EMPTY_VOLUMES: VolumesForm = { vbulk: '', vgrain: '', vwater: '' }
 const EMPTY_DENSITIES: DensitiesForm = { rhoGrain: '', rhoBulk: '', rhoFluid: '' }
-
-const VOLUME_UNITS = ['cm³', 'm³', 'mL', 'L']
-const DENSITY_UNITS = ['kg/m³', 'g/cm³']
 
 const MODES: { id: Mode; label: MessageKey }[] = [
   { id: 'volumes', label: 'porosity.mode.volumes' },
@@ -62,11 +69,12 @@ interface ResultRow {
 
 export default function PorosityTool() {
   const { language, t } = usePreferences()
-  const [mode, setMode] = useState<Mode>('volumes')
-  const [volumes, setVolumes] = useState<VolumesForm>(EMPTY_VOLUMES)
-  const [densities, setDensities] = useState<DensitiesForm>(EMPTY_DENSITIES)
-  const [volumeUnit, setVolumeUnit] = useState(VOLUME_UNITS[0] ?? 'cm³')
-  const [densityUnit, setDensityUnit] = useState(DENSITY_UNITS[0] ?? 'kg/m³')
+  const requested = useRequestedScenario('porosity-saturation', parsePorosityParameters)
+  const [mode, setMode] = useState<Mode>(requested.state?.mode ?? 'volumes')
+  const [volumes, setVolumes] = useState<VolumesForm>(requested.state?.volumes ?? EMPTY_VOLUMES)
+  const [densities, setDensities] = useState<DensitiesForm>(requested.state?.densities ?? EMPTY_DENSITIES)
+  const [volumeUnit, setVolumeUnit] = useState<PorosityParams['volumeUnit']>(requested.state?.volumeUnit ?? 'cm³')
+  const [densityUnit, setDensityUnit] = useState<PorosityParams['densityUnit']>(requested.state?.densityUnit ?? 'kg/m³')
 
   const formatter = useMemo(
     () => new Intl.NumberFormat(language, { maximumSignificantDigits: 4 }),
@@ -143,6 +151,22 @@ export default function PorosityTool() {
 
   return (
     <div className="tool">
+      <ScenarioBar
+        simulatorId="porosity-saturation"
+        modelVersion={meta.modelVersion}
+        requested={requested}
+        getParameters={() => toPorosityParameters({ mode, volumes, densities, volumeUnit, densityUnit })}
+        restore={(raw) => {
+          const parsed = parsePorosityParameters(raw)
+          if (parsed === null) return false
+          setMode(parsed.mode)
+          setVolumes(parsed.volumes)
+          setDensities(parsed.densities)
+          setVolumeUnit(parsed.volumeUnit)
+          setDensityUnit(parsed.densityUnit)
+          return true
+        }}
+      />
       <div role="group" aria-label={t('porosity.mode')} className="mode-switcher">
         {MODES.map((item) => (
           <button
@@ -172,7 +196,9 @@ export default function PorosityTool() {
               id="porosity-unit"
               value={mode === 'volumes' ? volumeUnit : densityUnit}
               onChange={(event) =>
-                mode === 'volumes' ? setVolumeUnit(event.target.value) : setDensityUnit(event.target.value)
+                mode === 'volumes'
+                  ? setVolumeUnit(event.target.value as PorosityParams['volumeUnit'])
+                  : setDensityUnit(event.target.value as PorosityParams['densityUnit'])
               }
             >
               {(mode === 'volumes' ? VOLUME_UNITS : DENSITY_UNITS).map((unit) => (

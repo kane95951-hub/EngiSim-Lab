@@ -110,7 +110,14 @@ export function parseEnvelope(
   } catch {
     return { ok: false, issues: [{ code: 'invalidJson' }] }
   }
+  return parseEnvelopeData(data, knownModels)
+}
 
+// Valide un objet déjà lu (par exemple un élément d'un lot ou d'un stockage local).
+export function parseEnvelopeData(
+  data: unknown,
+  knownModels: Record<string, string>,
+): EnvelopeParseResult {
   if (!isPlainObject(data)) return { ok: false, issues: [{ code: 'notAnObject' }] }
   if (data['kind'] !== ENVELOPE_KIND) {
     return { ok: false, issues: [{ code: 'wrongKind', field: 'kind' }] }

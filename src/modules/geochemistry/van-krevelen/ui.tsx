@@ -1,21 +1,38 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePreferences } from '../../../app/preferences-context'
 import InterpretationPanel from '../../../components/scientific/InterpretationPanel'
+import ScenarioBar from '../../../components/scientific/ScenarioBar'
+import { useRequestedScenario } from '../../../components/scientific/useRequestedScenario'
 import { downloadText } from '../../../services/import-export/download'
 import { serializeEnvelope } from '../../../services/persistence/envelope'
 import { evaluateRules } from '../../../science/interpretation'
 import { REFERENCES } from '../../../science/references'
-import type { Sample } from '../rock-eval/samples'
+import { sampleStore, type Sample } from '../rock-eval/samples'
 import { useSamples } from '../rock-eval/useSamples'
 import { buildSamplesCsv, buildScenario } from './export'
 import { VAN_KREVELEN_RULES } from './interpretation'
 import ScatterChart from './ScatterChart'
+import { meta } from './meta'
+import { parseVanKrevelenParameters, toVanKrevelenParameters } from './scenario'
+
+// Remet des échantillons enregistrés dans le magasin partagé, par origine.
+function applySamples(restored: Sample[]) {
+  sampleStore.set('csv', restored.filter((s) => s.origin === 'csv'), 0)
+  sampleStore.set('manual', restored.filter((s) => s.origin === 'manual'), 0)
+}
 
 export default function VanKrevelenTool() {
   const { language, t } = usePreferences()
   const { samples, excluded } = useSamples()
-  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
+  const requested = useRequestedScenario('van-krevelen', parseVanKrevelenParameters)
+  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(requested.state?.selectedKeys ?? []))
+
+  // Un scénario ouvert depuis « Mes travaux » remet ses échantillons dans le magasin partagé.
+  const requestedSamples = requested.state?.samples
+  useEffect(() => {
+    if (requestedSamples) applySamples(requestedSamples)
+  }, [requestedSamples])
 
   const formatter = useMemo(
     () => new Intl.NumberFormat(language, { maximumSignificantDigits: 4 }),
@@ -106,6 +123,21 @@ export default function VanKrevelenTool() {
 
   return (
     <div className="tool">
+      <ScenarioBar
+        simulatorId="van-krevelen"
+        modelVersion={meta.modelVersion}
+        requested={requested}
+        getParameters={() =>
+          toVanKrevelenParameters({ samples, selectedKeys: selectedSamples.map((s) => s.key) })
+        }
+        restore={(raw) => {
+          const parsed = parseVanKrevelenParameters(raw)
+          if (parsed === null) return false
+          applySamples(parsed.samples)
+          setSelected(new Set(parsed.selectedKeys))
+          return true
+        }}
+      />
       <section className="tool-section" aria-labelledby="vk-chart-title">
         <h2 id="vk-chart-title">{t('vk.chartTitle')}</h2>
         <p className="muted">{t('vk.intro')}</p>
