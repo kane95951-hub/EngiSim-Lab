@@ -437,4 +437,28 @@ export const en: Record<MessageKey, string> = {
   'work.import.failed': 'File rejected: it is not a valid EngiSim Lab export.',
   'work.import.tooLarge': 'File too large (5 MB maximum).',
   'work.import.read': 'The file could not be read.',
+  'results.col.value': 'Value',
+  'results.col.unit': 'Unit',
+  'results.col.formula': 'Formula',
+  'disclaimer.title': 'Disclaimer',
+  'tool.safetyNotice':
+    'Safety-related tool: it will only be released after specialist validation and with reinforced warnings. Results do not replace certified software or the advice of a qualified engineer.',
+  'sheet.validation': 'External validation',
+  'sheet.noValidation':
+    'No independent external validation case has been reproduced: this model is not at level N3. Tests check formulas and limit cases, not agreement with reference software or a publication.',
+  'sheet.validationCase':
+    '{id} — expected: {expected} · computed: {computed} · tolerance: {tolerance} · deviation: {deviation}',
+  'home.search': 'Search for a simulator',
+  'home.searchPlaceholder': 'Name, discipline, variable, keyword…',
+  'home.searchButton': 'Search',
+  'home.toolsTitle': 'Available tools and prototypes',
+  'home.toolsHint':
+    'A prototype is usable, but not all of its sources are verified: its level stays N1.',
+  'home.recentTitle': 'Resume recent work',
+  'home.recentEmpty': 'No saved work yet. Save a scenario from a tool.',
+  'home.recentAll': 'All my work',
+  'home.recentOpen': 'Open',
+  'home.plannedTitle': 'Tools in preparation',
+  'home.plannedLink': 'See the tools in preparation',
+  'catalog.resultsTitle': 'Search results',
 }

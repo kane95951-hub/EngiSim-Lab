@@ -93,18 +93,23 @@ Calendrier de référence : `SPEC.md` §11. Ordre de coupe en cas de retard : `S
 - À faire : citer une source pour les définitions d'unités (REF-UNITS) et, de préférence, un manuel de référence pour Darcy
 
 ## Jour 11 — Sauvegarde / export
-- [ ] Enregistrer un scénario nommé depuis chaque outil (Rock-Eval en saisie manuelle, Van Krevelen, porosité, Darcy) et le recharger
-- [ ] Page « Mes travaux » : ouvrir, renommer, dupliquer, exporter, supprimer (avec confirmation)
-- [ ] Export JSON versionné (un scénario ou tous) et import validé : format, version, simulateur connu, paramètres
-- [ ] Version du modèle différente : avertissement affiché, jamais de chargement silencieux ; paramètres invalides refusés
-- [ ] Avertissement : les travaux restent sur l'appareil (pas de synchronisation)
-- [ ] Rapport imprimable (bouton « Imprimer le rapport » et feuille de style d'impression)
+- [x] Enregistrer un scénario nommé depuis chaque outil (Rock-Eval en saisie manuelle, Van Krevelen, porosité, Darcy) et le recharger
+- [x] Page « Mes travaux » : ouvrir, renommer, dupliquer, exporter, supprimer (avec confirmation)
+- [x] Export JSON versionné (un scénario ou tous) et import validé : format, version, simulateur connu, paramètres
+- [x] Version du modèle différente : avertissement affiché, jamais de chargement silencieux ; paramètres invalides refusés
+- [x] Avertissement : les travaux restent sur l'appareil (pas de synchronisation)
+- [x] Rapport imprimable (bouton « Imprimer le rapport » et feuille de style d'impression)
 - Limite connue : l'import CSV Rock-Eval n'est pas enregistré (fichier potentiellement volumineux) ; ses résultats s'exportent en CSV
 - Vérifier : l'impression sur navigateur (Ctrl+P) et l'aller-retour export puis réimport sur un autre navigateur
 
 ## Jour 12 — Fiches et interprétations
-- [ ] Fiche FR/EN pour chaque outil actif (équations, unités, hypothèses, limites)
-- [ ] Avertissement général visible
+- [ ] Chaque outil actif affiche sa fiche : équations, unités, sources et leur statut, hypothèses, domaine de validité, limites, version et niveau
+- [ ] Section « Validation externe » : absence de validation indépendante dite honnêtement (niveau N3 non atteint)
+- [ ] Avertissement général visible sur la page de chaque outil, et avertissement de sécurité sur les outils concernés (forage, production, structures)
+- [ ] Tableau de résultats commun à Rock-Eval et à la porosité ; Darcy garde son tableau multi-scénarios
+- [ ] Accueil : recherche et filtre par domaine, outils disponibles et prototypes, travaux récents, outils en préparation distingués
+- [ ] Tests de cohérence : règles d'interprétation, fiches, niveaux, outils liés à la sécurité jamais publiés sans validation
+- À faire : mesurer les contrastes d'accent (Jour 13)
 
 ## Jour 13 — Recette technique
 - [ ] Build propre ; routes Pages ; langues ; thèmes ; mobile ; clavier ; données invalides

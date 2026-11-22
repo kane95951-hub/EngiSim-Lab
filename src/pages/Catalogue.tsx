@@ -1,20 +1,25 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { usePreferences } from '../app/preferences-context'
 import { STATUS_KEYS } from '../catalog/labels'
 import { filterSimulators } from '../catalog/search'
 import { DOMAINS, SIMULATORS } from '../catalog/simulators'
 import type { Domain, Status } from '../catalog/types'
-import StatusBadge from '../components/catalog/StatusBadge'
-import FidelityBadge from '../components/scientific/FidelityBadge'
+import ToolCard from '../components/catalog/ToolCard'
 
 const STATUSES: Status[] = ['available', 'prototype', 'planned']
 
 export default function Catalogue() {
   const { language, t } = usePreferences()
-  const [query, setQuery] = useState('')
-  const [domain, setDomain] = useState<Domain | 'all'>('all')
-  const [status, setStatus] = useState<Status | 'all'>('all')
+  // L'accueil peut transmettre une recherche et des filtres initiaux par l'état de navigation.
+  const initial = (useLocation().state ?? {}) as { query?: unknown; domain?: unknown; status?: unknown }
+  const [query, setQuery] = useState(typeof initial.query === 'string' ? initial.query : '')
+  const [domain, setDomain] = useState<Domain | 'all'>(
+    DOMAINS.some((d) => d.id === initial.domain) ? (initial.domain as Domain) : 'all',
+  )
+  const [status, setStatus] = useState<Status | 'all'>(
+    STATUSES.some((s) => s === initial.status) ? (initial.status as Status) : 'all',
+  )
 
   const results = useMemo(
     () => filterSimulators(SIMULATORS, DOMAINS, { query, domain, status }),
@@ -81,24 +86,14 @@ export default function Catalogue() {
           </button>
         </div>
       ) : (
+        <>
+          <h2 className="sr-only">{t('catalog.resultsTitle')}</h2>
         <ul className="tool-grid">
-          {results.map((simulator) => {
-            const domainInfo = DOMAINS.find((d) => d.id === simulator.domain)
-            return (
-              <li key={simulator.id} className="tool-card">
-                <h2>
-                  <Link to={`/outil/${simulator.id}`}>{simulator.name[language]}</Link>
-                </h2>
-                <p>
-                  <StatusBadge status={simulator.status} />{' '}
-                  {simulator.fidelityLevel && <FidelityBadge level={simulator.fidelityLevel} />}
-                </p>
-                <p>{simulator.description[language]}</p>
-                <p className="muted">{domainInfo?.name[language]}</p>
-              </li>
-            )
-          })}
+          {results.map((simulator) => (
+            <ToolCard key={simulator.id} simulator={simulator} />
+          ))}
         </ul>
+        </>
       )}
     </main>
   )

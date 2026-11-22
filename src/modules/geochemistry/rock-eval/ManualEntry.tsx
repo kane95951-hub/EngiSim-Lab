@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { usePreferences } from '../../../app/preferences-context'
 import InterpretationPanel from '../../../components/scientific/InterpretationPanel'
+import ResultTable from '../../../components/scientific/ResultTable'
 import ScenarioBar from '../../../components/scientific/ScenarioBar'
 import { useRequestedScenario } from '../../../components/scientific/useRequestedScenario'
 import IssueList from '../../../components/scientific/IssueList'
@@ -161,39 +162,22 @@ export default function ManualEntry() {
         {result && (
           <>
             {result.sampleId !== '' && <p>{t('rockeval.sample', { id: result.sampleId })}</p>}
-            <div className="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">{t('rockeval.col.index')}</th>
-                    <th scope="col">{t('rockeval.col.value')}</th>
-                    <th scope="col">{t('rockeval.col.unit')}</th>
-                    <th scope="col">{t('rockeval.col.formula')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {buildRows(result).map((row) => {
-                    const missing = result.notComputable.find((n) => n.index === row.index)
-                    return (
-                      <tr key={row.index}>
-                        <th scope="row">{row.index}</th>
-                        <td>
-                          {row.value !== null
-                            ? formatter.format(row.value)
-                            : `${t('rockeval.notComputable')}${
-                                missing ? ` (${t(REASON_KEYS[missing.reason])})` : ''
-                              }`}
-                        </td>
-                        <td>{row.unit ?? t('rockeval.dimensionless')}</td>
-                        <td>
-                          <code>{row.formula}</code>
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <ResultTable
+              quantityLabel={t('rockeval.col.index')}
+              rows={buildRows(result).map((row) => {
+                const missing = result.notComputable.find((n) => n.index === row.index)
+                return {
+                  id: row.index,
+                  label: row.index,
+                  value:
+                    row.value !== null
+                      ? formatter.format(row.value)
+                      : `${t('rockeval.notComputable')}${missing ? ` (${t(REASON_KEYS[missing.reason])})` : ''}`,
+                  unit: row.unit ?? t('rockeval.dimensionless'),
+                  formula: row.formula,
+                }
+              })}
+            />
           </>
         )}
       </section>

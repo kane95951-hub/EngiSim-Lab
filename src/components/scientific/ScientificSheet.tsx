@@ -81,6 +81,25 @@ export default function ScientificSheet({ meta, references, level }: ScientificS
         </table>
       </div>
 
+      <h3>{t('sheet.validation')}</h3>
+      {meta.validationCases.length === 0 ? (
+        <p className="muted">{t('sheet.noValidation')}</p>
+      ) : (
+        <ul>
+          {meta.validationCases.map((validationCase) => (
+            <li key={validationCase.id}>
+              {t('sheet.validationCase', {
+                id: validationCase.id,
+                expected: validationCase.expected,
+                computed: validationCase.computed,
+                tolerance: validationCase.tolerance,
+                deviation: Math.abs(validationCase.computed - validationCase.expected),
+              })}
+            </li>
+          ))}
+        </ul>
+      )}
+
       <h3>{t('sheet.assumptions')}</h3>
       <ul>
         {meta.assumptions.map((item, index) => (

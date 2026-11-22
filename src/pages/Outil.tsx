@@ -43,6 +43,11 @@ export default function Outil() {
           {t('tool.plannedNotice')}
         </p>
       )}
+      {simulator.safety && (
+        <p className="notice" role="note">
+          {t('tool.safetyNotice')}
+        </p>
+      )}
       {simulator.status === 'prototype' && (
         <p className="notice" role="note">
           {t('tool.prototypeNotice')}
@@ -52,6 +57,10 @@ export default function Outil() {
       {meta && (
         <ScientificSheet meta={meta} references={REFERENCES} level={simulator.fidelityLevel} />
       )}
+      <aside className="disclaimer" aria-labelledby="disclaimer-title">
+        <h2 id="disclaimer-title">{t('disclaimer.title')}</h2>
+        <p>{t('about.disclaimer')}</p>
+      </aside>
     </main>
   )
 }

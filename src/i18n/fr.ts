@@ -438,6 +438,30 @@ export const fr = {
   'work.import.failed': 'Fichier refusé : ce n’est pas un export EngiSim Lab valide.',
   'work.import.tooLarge': 'Fichier trop volumineux (maximum 5 Mo).',
   'work.import.read': 'Le fichier n’a pas pu être lu.',
+  'results.col.value': 'Valeur',
+  'results.col.unit': 'Unité',
+  'results.col.formula': 'Formule',
+  'disclaimer.title': 'Avertissement',
+  'tool.safetyNotice':
+    'Outil lié à la sécurité : il ne sera mis à disposition qu’après une validation spécialisée et avec des avertissements renforcés. Les résultats ne remplacent pas un logiciel certifié ni l’avis d’un ingénieur qualifié.',
+  'sheet.validation': 'Validation externe',
+  'sheet.noValidation':
+    'Aucun cas de validation externe indépendant n’a été reproduit : ce modèle n’est pas au niveau N3. Les tests vérifient les formules et les cas limites, pas un accord avec un logiciel ou une publication de référence.',
+  'sheet.validationCase':
+    '{id} — attendu : {expected} · calculé : {computed} · tolérance : {tolerance} · écart : {deviation}',
+  'home.search': 'Rechercher un simulateur',
+  'home.searchPlaceholder': 'Nom, discipline, variable, mot-clé…',
+  'home.searchButton': 'Rechercher',
+  'home.toolsTitle': 'Outils disponibles et prototypes',
+  'home.toolsHint':
+    'Un prototype est utilisable, mais ses sources ne sont pas toutes vérifiées : son niveau reste N1.',
+  'home.recentTitle': 'Reprendre un travail récent',
+  'home.recentEmpty': 'Aucun travail enregistré pour l’instant. Enregistrez un scénario depuis un outil.',
+  'home.recentAll': 'Tous mes travaux',
+  'home.recentOpen': 'Ouvrir',
+  'home.plannedTitle': 'Outils en préparation',
+  'home.plannedLink': 'Voir les outils en préparation',
+  'catalog.resultsTitle': 'Résultats de la recherche',
 } satisfies Record<string, string>
 
 export type MessageKey = keyof typeof fr

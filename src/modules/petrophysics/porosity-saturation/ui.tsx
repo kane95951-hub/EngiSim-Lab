@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { usePreferences } from '../../../app/preferences-context'
 import InterpretationPanel from '../../../components/scientific/InterpretationPanel'
+import ResultTable from '../../../components/scientific/ResultTable'
 import ScenarioBar from '../../../components/scientific/ScenarioBar'
 import { useRequestedScenario } from '../../../components/scientific/useRequestedScenario'
 import IssueList from '../../../components/scientific/IssueList'
@@ -271,36 +272,21 @@ export default function PorosityTool() {
         <IssueList issues={issues} />
 
         {rows.length > 0 && (
-          <div className="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">{t('porosity.col.quantity')}</th>
-                  <th scope="col">{t('rockeval.col.value')}</th>
-                  <th scope="col">{t('rockeval.col.unit')}</th>
-                  <th scope="col">{t('rockeval.col.formula')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.id}>
-                    <th scope="row">{t(row.label)}</th>
-                    <td>
-                      {row.value === null
-                        ? `${t('rockeval.notComputable')}${row.reason ? ` (${t(row.reason)})` : ''}`
-                        : row.isFraction
-                          ? fraction(row.value)
-                          : formatter.format(row.value)}
-                    </td>
-                    <td>{row.unit ?? t('rockeval.dimensionless')}</td>
-                    <td>
-                      <code>{row.formula}</code>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ResultTable
+            quantityLabel={t('porosity.col.quantity')}
+            rows={rows.map((row) => ({
+              id: row.id,
+              label: t(row.label),
+              value:
+                row.value === null
+                  ? `${t('rockeval.notComputable')}${row.reason ? ` (${t(row.reason)})` : ''}`
+                  : row.isFraction
+                    ? fraction(row.value)
+                    : formatter.format(row.value),
+              unit: row.unit ?? t('rockeval.dimensionless'),
+              formula: row.formula,
+            }))}
+          />
         )}
 
         {mode === 'volumes' && volumesResult && <CompositionBar segments={volumeSegments(volumesResult)} />}

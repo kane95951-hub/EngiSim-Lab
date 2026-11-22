@@ -169,6 +169,7 @@ export const SIMULATORS: SimulatorMeta[] = [
   },
   {
     id: 'drilling-hydraulics',
+    safety: true,
     domain: 'drilling-production',
     name: { fr: 'Hydraulique de forage', en: 'Drilling hydraulics' },
     description: {
@@ -180,6 +181,7 @@ export const SIMULATORS: SimulatorMeta[] = [
   },
   {
     id: 'ipr-vlp-lift',
+    safety: true,
     domain: 'drilling-production',
     name: { fr: 'IPR / VLP et levage artificiel', en: 'IPR / VLP and artificial lift' },
     description: {
@@ -213,6 +215,7 @@ export const SIMULATORS: SimulatorMeta[] = [
   },
   {
     id: 'beam-bending',
+    safety: true,
     domain: 'civil-structures',
     name: { fr: 'Poutre : efforts et flèches', en: 'Beam: forces and deflections' },
     description: {

@@ -38,6 +38,8 @@ export interface SimulatorMeta {
   status: Status
   // Renseigné uniquement pour les outils « available » ou « prototype ».
   fidelityLevel?: FidelityLevel
+  // Outil dont les résultats peuvent influencer la sécurité : il reste « planned » tant qu'il n'a pas de validation spécialisée.
+  safety?: boolean
 }
 
 export interface CatalogFilters {
