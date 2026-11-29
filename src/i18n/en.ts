@@ -461,4 +461,10 @@ export const en: Record<MessageKey, string> = {
   'home.plannedTitle': 'Tools in preparation',
   'home.plannedLink': 'See the tools in preparation',
   'catalog.resultsTitle': 'Search results',
+  'nav.skip': 'Skip to content',
+  'error.title': 'Something went wrong',
+  'error.text':
+    'This page could not be displayed. Your saved scenarios are not affected. Reload the page or go back to the home page.',
+  'error.reload': 'Reload the page',
+  'error.home': 'Back to home',
 }

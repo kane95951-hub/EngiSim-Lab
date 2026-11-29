@@ -103,18 +103,21 @@ Calendrier de référence : `SPEC.md` §11. Ordre de coupe en cas de retard : `S
 - Vérifier : l'impression sur navigateur (Ctrl+P) et l'aller-retour export puis réimport sur un autre navigateur
 
 ## Jour 12 — Fiches et interprétations
-- [ ] Chaque outil actif affiche sa fiche : équations, unités, sources et leur statut, hypothèses, domaine de validité, limites, version et niveau
-- [ ] Section « Validation externe » : absence de validation indépendante dite honnêtement (niveau N3 non atteint)
-- [ ] Avertissement général visible sur la page de chaque outil, et avertissement de sécurité sur les outils concernés (forage, production, structures)
-- [ ] Tableau de résultats commun à Rock-Eval et à la porosité ; Darcy garde son tableau multi-scénarios
-- [ ] Accueil : recherche et filtre par domaine, outils disponibles et prototypes, travaux récents, outils en préparation distingués
-- [ ] Tests de cohérence : règles d'interprétation, fiches, niveaux, outils liés à la sécurité jamais publiés sans validation
+- [x] Chaque outil actif affiche sa fiche : équations, unités, sources et leur statut, hypothèses, domaine de validité, limites, version et niveau
+- [x] Section « Validation externe » : absence de validation indépendante dite honnêtement (niveau N3 non atteint)
+- [x] Avertissement général visible sur la page de chaque outil, et avertissement de sécurité sur les outils concernés (forage, production, structures)
+- [x] Tableau de résultats commun à Rock-Eval et à la porosité ; Darcy garde son tableau multi-scénarios
+- [x] Accueil : recherche et filtre par domaine, outils disponibles et prototypes, travaux récents, outils en préparation distingués
+- [x] Tests de cohérence : règles d'interprétation, fiches, niveaux, outils liés à la sécurité jamais publiés sans validation
 - À faire : mesurer les contrastes d'accent (Jour 13)
 
 ## Jour 13 — Recette technique
-- [ ] Build propre ; routes Pages ; langues ; thèmes ; mobile ; clavier ; données invalides
-- [ ] Licences des dépendances renseignées dans `docs/SOURCES.md`
-- [ ] Contrastes des couleurs d'accent mesurés (clair et sombre)
+- [ ] Contrastes mesurés et testés : texte, texte atténué, bordures des champs (3:1), couleur d'erreur, 6 accents dans les 2 thèmes
+- [ ] Lien « Aller au contenu », cibles tactiles d'au moins 24 px, garde-fou contre l'écran blanc en cas d'erreur d'affichage
+- [ ] Contrôle automatique du préfixe `/EngiSim-Lab/` dans le site fabriqué (`scripts/check-dist.mjs`, exécuté par le workflow)
+- [ ] Recette manuelle complète : `docs/RECETTE.md` (adresses, données invalides, langues, thèmes, mobile, clavier, console, travaux, contenu)
+- [ ] Licences des dépendances renseignées dans `docs/SOURCES.md` (nécessite le contenu de `package.json`)
+- Limite connue : la recette mobile, clavier et console se fait à la main ; aucun test navigateur automatisé
 
 ## Jour 14 — Alpha v0.1
 - [ ] README (limites), licence, roadmap ; version taguée

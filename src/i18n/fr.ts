@@ -462,6 +462,12 @@ export const fr = {
   'home.plannedTitle': 'Outils en préparation',
   'home.plannedLink': 'Voir les outils en préparation',
   'catalog.resultsTitle': 'Résultats de la recherche',
+  'nav.skip': 'Aller au contenu',
+  'error.title': 'Une erreur est survenue',
+  'error.text':
+    'Cette page n’a pas pu s’afficher. Vos scénarios enregistrés ne sont pas touchés. Rechargez la page ou revenez à l’accueil.',
+  'error.reload': 'Recharger la page',
+  'error.home': 'Retour à l’accueil',
 } satisfies Record<string, string>
 
 export type MessageKey = keyof typeof fr
