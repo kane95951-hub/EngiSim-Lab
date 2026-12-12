@@ -112,15 +112,19 @@ Calendrier de référence : `SPEC.md` §11. Ordre de coupe en cas de retard : `S
 - À faire : mesurer les contrastes d'accent (Jour 13)
 
 ## Jour 13 — Recette technique
-- [ ] Contrastes mesurés et testés : texte, texte atténué, bordures des champs (3:1), couleur d'erreur, 6 accents dans les 2 thèmes
-- [ ] Lien « Aller au contenu », cibles tactiles d'au moins 24 px, garde-fou contre l'écran blanc en cas d'erreur d'affichage
-- [ ] Contrôle automatique du préfixe `/EngiSim-Lab/` dans le site fabriqué (`scripts/check-dist.mjs`, exécuté par le workflow)
-- [ ] Recette manuelle complète : `docs/RECETTE.md` (adresses, données invalides, langues, thèmes, mobile, clavier, console, travaux, contenu)
-- [ ] Licences des dépendances renseignées dans `docs/SOURCES.md` (nécessite le contenu de `package.json`)
+- [x] Contrastes mesurés et testés : texte, texte atténué, bordures des champs (3:1), couleur d'erreur, 6 accents dans les 2 thèmes
+- [x] Lien « Aller au contenu », cibles tactiles d'au moins 24 px, garde-fou contre l'écran blanc en cas d'erreur d'affichage
+- [x] Contrôle automatique du préfixe `/EngiSim-Lab/` dans le site fabriqué (`scripts/check-dist.mjs`, exécuté par le workflow)
+- [x] Recette manuelle complète : `docs/RECETTE.md` (adresses, données invalides, langues, thèmes, mobile, clavier, console, travaux, contenu)
+- [x] Licences des dépendances renseignées dans `docs/SOURCES.md` (nécessite le contenu de `package.json`)
 - Limite connue : la recette mobile, clavier et console se fait à la main ; aucun test navigateur automatisé
 
 ## Jour 14 — Alpha v0.1
-- [ ] README (limites), licence, roadmap ; version taguée
+- [ ] Recette complète rejouée sur le site publié (`docs/RECETTE.md`) et contrôle `docs/PUBLICATION.md`
+- [ ] README avec fonctionnalités terminées, limites et déploiement ; `CHANGELOG.md` ; `docs/ROADMAP.md`
+- [ ] Licences des dépendances renseignées dans `docs/SOURCES.md`
+- [ ] Licence du dépôt choisie et fichier `LICENSE` ajouté (décision du porteur du projet, ADR-09)
+- [ ] Version `0.1.0` dans `package.json` et étiquette Git `v0.1.0`
 
 ## Jours 15 à 21 (conditionnels)
 - [ ] J15 Stabilisation des P0

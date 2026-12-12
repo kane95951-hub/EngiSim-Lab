@@ -34,4 +34,26 @@ Règle : une référence n'est « Vérifiée » qu'après consultation du docume
 
 ## Dépendances logicielles (licences)
 
-À remplir au Jour 2 : nom, version, licence, usage. Vérifier la licence de chaque dépendance avant publication.
+Relevé effectué dans l'environnement de développement du porteur du projet (version 0.1.0). Toutes les licences sont permissives.
+
+| Dépendance | Version | Licence | Usage |
+|---|---|---|---|
+| react | 19.3.1 | MIT | Interface |
+| react-dom | 19.3.1 | MIT | Affichage dans le navigateur |
+| react-router-dom | 7.18.4 | MIT | Navigation entre les pages |
+| vite | 8.3.4 | MIT | Outil de fabrication du site |
+| @vitejs/plugin-react | 6.1.2 | MIT | Prise en charge de React par Vite |
+| vitest | 5.0.5 | MIT | Tests automatiques |
+| typescript | 6.0.3 | Apache-2.0 | Langage et vérification des types |
+| eslint | 10.13.0 | MIT | Contrôle de la qualité du code |
+| @eslint/js | 10.0.1 | MIT | Règles ESLint de base |
+| typescript-eslint | 8.71.2 | MIT | Règles ESLint pour TypeScript |
+| eslint-plugin-react-hooks | 7.1.1 | MIT | Règles ESLint pour les hooks React |
+| eslint-plugin-react-refresh | 0.5.7 | MIT | Règles ESLint pour le rechargement à chaud |
+| globals | 17.13.0 | MIT | Noms globaux connus d'ESLint |
+| @types/node | 24.19.2 | MIT | Types pour Node.js |
+| @types/react | 19.3.0 | MIT | Types pour React |
+| @types/react-dom | 19.3.0 | MIT | Types pour React DOM |
+
+Aucune bibliothèque de graphiques ni de traduction n'est utilisée : les graphiques sont des SVG internes et la traduction est un module interne (ADR-10 et ADR-13).
+Les dépendances indirectes (installées automatiquement) n'ont pas été relevées individuellement.
